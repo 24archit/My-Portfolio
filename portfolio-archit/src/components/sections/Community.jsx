@@ -9,11 +9,11 @@ const LEADERSHIP = [
   {
     role: 'Member',
     org: 'GDG & GDG Cloud BBSR',
-    date: 'Feb 2025 – Present',
+    date: 'Feb 2025 – Feb 2026',
     desc: "Active in developer community workshops and cloud meetups. Earned 'Solution Challenge Badge' 2025.",
     icon: <Cloud sx={{ fontSize: 20 }} />,
     color: COLORS.blue,
-    current: true,
+    current: false,
   },
   {
     role: 'Event Coordinator',
@@ -27,11 +27,11 @@ const LEADERSHIP = [
   {
     role: 'Pianist & Member',
     org: 'IIIT-B Cultural Society',
-    date: 'Sep 2023 – Present',
-    desc: 'Performs as a pianist in the college band — creativity through music and culture.',
+    date: 'Sep 2023 – Mar 2025',
+    desc: 'Performed as a pianist in the college band — creativity through music and culture.',
     icon: <MusicNote sx={{ fontSize: 20 }} />,
     color: COLORS.purple,
-    current: true,
+    current: false,
   },
 ];
 
