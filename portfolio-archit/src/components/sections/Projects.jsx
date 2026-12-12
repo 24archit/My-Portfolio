@@ -4,12 +4,18 @@ import { alpha } from '@mui/material/styles';
 import { GitHub, OpenInNew } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import cattleLogo from '../../assets/project-cattle-biometric.png';
+import sentiaLogo from '../../assets/project-sentia-ai.png';
+import beatyxLogo from '../../assets/project-beatyx.png';
 
 const PROJECTS = [
   {
     title: 'AI-Based Cattle Biometric System',
     subtitle: 'State-Scale Computer Vision & Biometric Identity Pipeline',
     buildTime: '10 Months',
+    logo: cattleLogo,
+    logoAlt: 'AI-Based Cattle Biometric System logo',
+    replaceTitleWithLogo: false,
     desc: 'Architected a biometric cattle-identification system separating GPU inference and CPU web workloads across VMs to cut idle compute costs. Built the highly-available computer vision pipeline and backend for a 300+ unit State Data Center pilot.',
     tags: ['Python', 'PyTorch', 'OpenCV', 'Qdrant', 'REST API'],
     links: { github: null, live: null },
@@ -24,6 +30,12 @@ const PROJECTS = [
     title: 'Sentia.ai',
     subtitle: 'AI CRM for E-Commerce (Amazon Dataset)',
     buildTime: '8 Months',
+    logo: sentiaLogo,
+    logoAlt: 'Sentia.ai — CRM, Reimagined with AI',
+    logoBg: 'transparent',
+    logoWidth: { xs: 190, sm: 230 },
+    logoHeight: { xs: 75, sm: 90 },
+    replaceTitleWithLogo: true,
     desc: 'Enterprise AI CRM on a decoupled 3-tier microservice architecture (Vercel Edge + Dockerized HF Spaces) isolating ML inference to cut routine support OPEX by ~70%.',
     tags: ['React', 'Node.js', 'FastAPI', 'MongoDB', 'Qdrant'],
     links: { github: 'https://github.com/24archit/AI-Powered-CRM-System', live: 'https://sentia.ai.24archit.in' },
@@ -38,6 +50,12 @@ const PROJECTS = [
     title: 'Beatyx',
     subtitle: 'Music Streaming & Concert Discovery Platform',
     buildTime: '1 Year 7 Months',
+    logo: beatyxLogo,
+    logoAlt: 'Beatyx — Beat the Bits',
+    logoBg: 'transparent',
+    logoWidth: { xs: 185, sm: 225 },
+    logoHeight: { xs: 76, sm: 92 },
+    replaceTitleWithLogo: true,
     desc: 'Full-stack React/Node platform packaged for Android & iOS via Capacitor, featuring 1-hour node-cache, OWASP hardening, and rate-limited sessions.',
     tags: ['React', 'Node.js', 'Capacitor', 'MongoDB', 'Security'],
     links: { github: 'https://github.com/24archit/project.beatyx', live: 'https://beatyx.vercel.app/' },
@@ -169,21 +187,92 @@ export const Projects = () => (
                       </Stack>
                     )}
 
-                    <Typography
-                      variant="h3"
-                      sx={{
-                        fontWeight: 700,
-                        fontSize: { xs: '2rem', md: '3rem' },
-                        letterSpacing: '-0.04em',
-                        lineHeight: 1.1,
-                        mb: 1.5,
-                        background: `linear-gradient(180deg, #FFFFFF 0%, ${COLORS.silverLight} 100%)`,
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                      }}
-                    >
-                      {p.title}
-                    </Typography>
+                    {p.replaceTitleWithLogo ? (
+                      <Box
+                        sx={{
+                          mb: 2,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          width: p.logoWidth,
+                          height: p.logoHeight,
+                          maxWidth: '100%',
+                          ...(p.logoBg !== 'transparent'
+                            ? {
+                                bgcolor: p.logoBg,
+                                px: 2,
+                                py: 1,
+                                borderRadius: '16px',
+                                border: `1px solid ${alpha(p.accent, 0.35)}`,
+                              }
+                            : {}),
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={p.logo}
+                          alt={p.logoAlt}
+                          sx={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain',
+                            objectPosition: 'left center',
+                            display: 'block',
+                          }}
+                        />
+                      </Box>
+                    ) : (
+                      <Stack
+                        direction={{ xs: 'column', sm: 'row' }}
+                        alignItems={{ xs: 'flex-start', sm: 'center' }}
+                        spacing={2.25}
+                        sx={{ mb: 1.5 }}
+                      >
+                        {p.logo && (
+                          <Box
+                            sx={{
+                              width: { xs: 68, md: 76 },
+                              height: { xs: 68, md: 76 },
+                              borderRadius: '20px',
+                              bgcolor: '#F8F8FA',
+                              p: '6px',
+                              border: `1.5px solid ${alpha(p.accent, 0.4)}`,
+                              boxShadow: `0 8px 24px rgba(0,0,0,0.45)`,
+                              flexShrink: 0,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <Box
+                              component="img"
+                              src={p.logo}
+                              alt={p.logoAlt}
+                              sx={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain',
+                                display: 'block',
+                              }}
+                            />
+                          </Box>
+                        )}
+                        <Typography
+                          variant="h3"
+                          sx={{
+                            fontWeight: 700,
+                            fontSize: { xs: '1.85rem', md: '2.65rem' },
+                            letterSpacing: '-0.04em',
+                            lineHeight: 1.1,
+                            background: `linear-gradient(180deg, #FFFFFF 0%, ${COLORS.silverLight} 100%)`,
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                          }}
+                        >
+                          {p.title}
+                        </Typography>
+                      </Stack>
+                    )}
 
                     <Typography variant="h6" sx={{ color: p.accent, mb: 2.5, fontWeight: 500, fontSize: '1.0625rem' }}>
                       {p.subtitle}

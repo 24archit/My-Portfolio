@@ -1,19 +1,21 @@
 import React from 'react';
 import { Box, Container, Typography, Stack, Chip, Grid } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { Terminal, Code, Groups } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
 
 const EXPERIENCE = [
   {
-    role: 'Technical Contributor (SWE)',
-    company: 'OCAC & IIIT Bhubaneswar',
+    role: 'Technical Contributor & Project Intern',
+    company: 'IIIT Bhubaneswar & OCAC',
     type: 'Engineering',
     date: 'Mar 2026 – Jul 2026',
     desc: 'Architected an AI-based cattle biometric system with split GPU/CPU VMs and scaled its CV pipeline to a 300+ unit State Data Center pilot (60% → 80% accuracy).',
     color: COLORS.accent,
-    icon: <Code sx={{ fontSize: 17 }} />,
+    logos: [
+      { src: '/logo-iiit-bhubaneswar.png', alt: 'IIIT Bhubaneswar logo', wide: false },
+      { src: '/logo-ocac.png', alt: 'OCAC — Odisha Computer Application Centre logo', wide: true },
+    ],
     current: false,
   },
   {
@@ -23,7 +25,9 @@ const EXPERIENCE = [
     date: 'May 2025 – Jun 2026',
     desc: 'Delivered production logistics APIs, cross-platform e-commerce apps, multi-tier JWT EdTech portals, and SEO analytics platforms.',
     color: COLORS.gold,
-    icon: <Terminal sx={{ fontSize: 17 }} />,
+    logos: [
+      { src: '/logo-canopux.webp', alt: 'Canopux logo', wide: true },
+    ],
     current: false,
   },
   {
@@ -33,7 +37,9 @@ const EXPERIENCE = [
     date: 'Feb 2026 – Present',
     desc: 'Coordinate campus recruitment drives, scheduling, corporate outreach, and placement/internship logistics.',
     color: COLORS.blue,
-    icon: <Groups sx={{ fontSize: 17 }} />,
+    logos: [
+      { src: '/logo-iiit-bhubaneswar.png', alt: 'IIIT Bhubaneswar logo', wide: false },
+    ],
     current: true,
   },
 ];
@@ -86,23 +92,46 @@ export const Experience = () => (
                 />
 
                 <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
-                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 3 }}>
-                    <Box
-                      sx={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: '14px',
-                        flexShrink: 0,
-                        background: alpha(item.color, 0.1),
-                        border: `1px solid ${alpha(item.color, 0.2)}`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: item.color,
-                      }}
-                    >
-                      {item.icon}
-                    </Box>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" gap={1.5} sx={{ mb: 3 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                      {item.logos.map((logo) => (
+                        <Box
+                          key={logo.src}
+                          sx={{
+                            height: 46,
+                            width: logo.wide ? 'auto' : 46,
+                            minWidth: logo.wide ? 88 : 46,
+                            maxWidth: logo.wide ? 140 : 46,
+                            px: logo.wide ? 1.25 : '4px',
+                            py: logo.wide ? '6px' : '4px',
+                            borderRadius: '13px',
+                            flexShrink: 0,
+                            bgcolor: '#FFFFFF',
+                            border: `1px solid ${alpha(item.color, 0.35)}`,
+                            boxShadow: `0 6px 18px ${alpha(item.color, 0.16)}`,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden',
+                          }}
+                        >
+                          <Box
+                            component="img"
+                            src={logo.src}
+                            alt={logo.alt}
+                            sx={{
+                              maxHeight: '100%',
+                              maxWidth: '100%',
+                              height: logo.wide ? 'auto' : '100%',
+                              width: logo.wide ? 'auto' : '100%',
+                              objectFit: 'contain',
+                              display: 'block',
+                            }}
+                          />
+                        </Box>
+                      ))}
+                    </Stack>
+
                     <Stack alignItems="flex-end" spacing={0.75}>
                       <Chip
                         label={item.type}

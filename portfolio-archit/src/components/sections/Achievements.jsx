@@ -14,7 +14,7 @@ const FEATURED_HONORS = [
     badge: 'AIR 10 · Top 0.01%',
     date: '07 Dec 2026',
     certId: '6b169b2ea7578b32dc0db84e',
-    image: '/naukri_campus_engineers_ring_of_honour_26_page-0001.jpg',
+    image: '/cert-naukri-eroh-2026.jpg',
     imageAlt: "Naukri Campus Engineers' Ring of Honour 2026 Certificate — Archit Mishra",
     desc: "Secured AIR 10 out of ~130,000+ participants nationwide (Top 0.01% of engineers across IITs, NITs, IIITs, and BITS). Recognized among 16 Naukri Campus Scholars with a 1-semester academic fee scholarship.",
     highlights: ['AIR 10 / 130,000+', 'Top 0.01% Nationwide', '1-Semester Scholarship', '16 Campus Scholars'],
@@ -26,7 +26,7 @@ const FEATURED_HONORS = [
     badge: 'National Semi-Finalist',
     date: '25 Sep 2026',
     certId: null,
-    image: '/image.png',
+    image: '/cert-flipkart-grid-8.png',
     imageAlt: 'Flipkart GRiD 8.0 National Semi-Finalist Certificate — Archit Mishra',
     desc: 'Achieved National Semi-Finalist status in Flipkart GRiD 8.0 ("Prompt the Future"), representing IIIT Bhubaneswar in Flipkart\'s premier national engineering challenge.',
     highlights: ['National Semi-Finalist', 'Prompt the Future', 'IIIT Bhubaneswar'],
@@ -129,7 +129,6 @@ export const Achievements = () => {
                       src={item.image}
                       alt={item.imageAlt}
                       className="cert-img"
-                      loading="lazy"
                       sx={{
                         width: '100%',
                         height: '100%',

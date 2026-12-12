@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, Container, Typography, Grid, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { Cloud, Campaign, MusicNote } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
 
@@ -11,7 +10,10 @@ const LEADERSHIP = [
     org: 'GDG & GDG Cloud BBSR',
     date: 'Feb 2025 – Feb 2026',
     desc: "Active in developer community workshops and cloud meetups. Earned 'Solution Challenge Badge' 2025.",
-    icon: <Cloud sx={{ fontSize: 20 }} />,
+    logo: '/logo-gdg-bhubaneswar.png',
+    logoAlt: 'Google Developer Group Bhubaneswar logo',
+    logoBg: '#FFFFFF',
+    logoFit: 'cover',
     color: COLORS.blue,
     current: false,
   },
@@ -20,7 +22,10 @@ const LEADERSHIP = [
     org: 'Advaita — IIIT-B Annual Fest',
     date: 'Mar 2025',
     desc: 'Coordinated cultural events, managed logistics and ensured high student participation.',
-    icon: <Campaign sx={{ fontSize: 20 }} />,
+    logo: '/logo-advaita.png',
+    logoAlt: 'Advaita — IIIT Bhubaneswar Annual Fest logo',
+    logoBg: '#000000',
+    logoFit: 'contain',
     color: COLORS.gold,
     current: false,
   },
@@ -29,7 +34,10 @@ const LEADERSHIP = [
     org: 'IIIT-B Cultural Society',
     date: 'Sep 2023 – Mar 2025',
     desc: 'Performed as a pianist in the college band — creativity through music and culture.',
-    icon: <MusicNote sx={{ fontSize: 20 }} />,
+    logo: '/logo-cultural-society.jpeg',
+    logoAlt: 'IIIT Bhubaneswar Cultural Society logo',
+    logoBg: '#000000',
+    logoFit: 'cover',
     color: COLORS.purple,
     current: false,
   },
@@ -40,7 +48,7 @@ export const Community = () => (
     <Container maxWidth="lg">
       <Box sx={{ mb: 8 }}>
         <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1.5, display: 'block' }}>
-          Leadership & Culture
+          Leadership &amp; Culture
         </Typography>
         <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, color: '#fff' }}>
           Community
@@ -71,15 +79,33 @@ export const Community = () => (
                   transform: 'translateY(-4px)',
                 },
               }}>
-                {/* Icon */}
+                {/* Logo */}
                 <Box sx={{
-                  width: 48, height: 48, borderRadius: '14px', mb: 3, flexShrink: 0,
-                  background: alpha(item.color, 0.1),
-                  border: `1px solid ${alpha(item.color, 0.2)}`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: item.color,
+                  width: 54,
+                  height: 54,
+                  borderRadius: '14px',
+                  mb: 3,
+                  flexShrink: 0,
+                  bgcolor: item.logoBg,
+                  p: item.logoFit === 'contain' ? '3px' : 0,
+                  border: `1.5px solid ${alpha(item.color, 0.35)}`,
+                  boxShadow: `0 6px 18px ${alpha(item.color, 0.15)}`,
+                  overflow: 'hidden',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}>
-                  {item.icon}
+                  <Box
+                    component="img"
+                    src={item.logo}
+                    alt={item.logoAlt}
+                    sx={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: item.logoFit,
+                      display: 'block',
+                    }}
+                  />
                 </Box>
 
                 <Box sx={{ flex: 1 }}>

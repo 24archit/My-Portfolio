@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { COLORS, METALLIC } from '../../styles/theme';
 import { Counter } from '../ui/Counter';
 
-const BANNER_SRC = encodeURI('/Blue and Black Wave Gradient Modern Business Slogan LinkedIn Banner.png');
+const BANNER_SRC = '/hero-banner.png';
 
 const STATS = [
   { value: 1900, prefix: '',     suffix: '+',   label: 'LeetCode Rating',  sub: 'Top 4% Globally' },
@@ -124,7 +124,7 @@ export const Hero = () => {
                 >
                   <Box
                     component="img"
-                    src="/Linkedin.jpg"
+                    src="/profile-photo.jpg"
                     alt="Archit Mishra"
                     sx={{
                       width: '100%',

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, Container, Typography, Grid, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { School, MenuBook } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
 
@@ -13,7 +12,8 @@ const EDUCATION = [
     degree: 'Bachelor of Technology (B.Tech), Computer Science and Engineering',
     period: 'August 2023 – August 2027',
     highlight: 'CGPA: 8.43 (till 6th semester)',
-    icon: <School sx={{ fontSize: 19 }} />,
+    logo: '/logo-iiit-bhubaneswar.png',
+    logoAlt: 'IIIT Bhubaneswar logo',
     color: COLORS.green,
     secondaryColor: ORANGE,
   },
@@ -22,7 +22,8 @@ const EDUCATION = [
     degree: 'Senior Secondary Education (Class 12, CBSE), Science',
     period: 'April 2021 – March 2023',
     highlight: 'Score: 93.8%',
-    icon: <MenuBook sx={{ fontSize: 19 }} />,
+    logo: '/logo-odm-public-school.jpg',
+    logoAlt: 'ODM Public School logo',
     color: COLORS.red,
   },
   {
@@ -30,7 +31,8 @@ const EDUCATION = [
     degree: 'Secondary Education (Class 10, CBSE)',
     period: 'April 2020 – March 2021',
     highlight: 'Score: 93.8%',
-    icon: <MenuBook sx={{ fontSize: 19 }} />,
+    logo: '/logo-vs-vidyalaya.jpg',
+    logoAlt: 'V.S Vidyalaya logo',
     color: COLORS.blue,
   },
 ];
@@ -90,20 +92,31 @@ export const Education = () => (
                   <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1.5} sx={{ mb: 3 }}>
                     <Box
                       sx={{
-                        width: 46,
-                        height: 46,
-                        borderRadius: '14px',
-                        background: edu.secondaryColor
-                          ? `linear-gradient(135deg, ${alpha(edu.color, 0.18)}, ${alpha(edu.secondaryColor, 0.18)})`
-                          : alpha(edu.color, 0.12),
-                        border: `1px solid ${alpha(edu.secondaryColor || edu.color, 0.3)}`,
+                        width: 58,
+                        height: 58,
+                        borderRadius: '16px',
+                        bgcolor: '#FFFFFF',
+                        p: '5px',
+                        border: `1.5px solid ${alpha(edu.secondaryColor || edu.color, 0.45)}`,
+                        boxShadow: `0 6px 20px ${alpha(edu.color, 0.2)}`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: edu.color,
+                        overflow: 'hidden',
+                        flexShrink: 0,
                       }}
                     >
-                      {edu.icon}
+                      <Box
+                        component="img"
+                        src={edu.logo}
+                        alt={edu.logoAlt}
+                        sx={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          display: 'block',
+                        }}
+                      />
                     </Box>
                     <Typography
                       variant="caption"
@@ -132,24 +145,12 @@ export const Education = () => (
                     }}
                   >
                     <Typography
-                      sx={
-                        edu.secondaryColor
-                          ? {
-                              fontWeight: 700,
-                              fontSize: '0.84375rem',
-                              fontFamily: '"Fira Code", monospace',
-                              background: `linear-gradient(90deg, ${edu.color}, ${edu.secondaryColor})`,
-                              WebkitBackgroundClip: 'text',
-                              WebkitTextFillColor: 'transparent',
-                              display: 'inline-block',
-                            }
-                          : {
-                              color: edu.color,
-                              fontWeight: 700,
-                              fontSize: '0.84375rem',
-                              fontFamily: '"Fira Code", monospace',
-                            }
-                      }
+                      sx={{
+                        color: edu.color,
+                        fontWeight: 700,
+                        fontSize: '0.84375rem',
+                        fontFamily: '"Fira Code", monospace',
+                      }}
                     >
                       {edu.highlight}
                     </Typography>

@@ -66,8 +66,8 @@ const MILESTONES = [
   {
     step: '07',
     year: 'Mar – Jul 2026',
-    title: 'Technical Contributor',
-    company: 'OCAC & IIIT Bhubaneswar',
+    title: 'Technical Contributor & Project Intern',
+    company: 'IIIT Bhubaneswar & OCAC',
     desc: 'Architected an AI-based cattle biometric system across a 300+ unit State Data Center pilot.',
     icon: <Code sx={{ fontSize: 17 }} />,
     color: COLORS.accent,
@@ -251,25 +251,14 @@ export const Journey = () => {
     >
       <Container maxWidth="lg">
         {/* Header */}
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', sm: 'flex-end' }}
-          sx={{ mb: { xs: 5, md: 7 } }}
-          spacing={2}
-        >
-          <Box>
-            <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1.5, display: 'block', letterSpacing: '0.1em' }}>
-              2023 → 2026 Progression
-            </Typography>
-            <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, color: '#fff' }}>
-              Career Milestones
-            </Typography>
-          </Box>
-          <Typography variant="body2" sx={{ color: COLORS.silverDark, maxWidth: 320 }}>
-            From CSE foundations at IIIT-B to AIR 10 nationwide.
+        <Box sx={{ mb: { xs: 5, md: 7 } }}>
+          <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1.5, display: 'block', letterSpacing: '0.1em' }}>
+            2023 → 2026 Progression
           </Typography>
-        </Stack>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, color: '#fff' }}>
+            Career Milestones
+          </Typography>
+        </Box>
 
         {/* Desktop Serpentine Snake Ladder (md+) */}
         <Box sx={{ display: { xs: 'none', md: 'block' }, px: 4 }}>
