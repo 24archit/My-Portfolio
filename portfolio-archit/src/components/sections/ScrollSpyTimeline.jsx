@@ -6,6 +6,7 @@ const SECTIONS = [
   { id: 'hero', label: 'Hero' },
   { id: 'journey', label: 'Milestones' },
   { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Honors' },
   { id: 'projects', label: 'Projects' },
   { id: 'community', label: 'Community' },

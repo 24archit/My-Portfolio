@@ -38,7 +38,7 @@ export const Achievements = () => {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <Box id="achievements" component="section" sx={{ py: { xs: 6, md: 8 }, bgcolor: COLORS.black }}>
+    <Box id="achievements" component="section" sx={{ py: { xs: 6, md: 8 }, bgcolor: COLORS.surface }}>
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: 'column', sm: 'row' }}

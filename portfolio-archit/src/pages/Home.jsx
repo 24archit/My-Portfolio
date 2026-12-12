@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { East } from '@mui/icons-material';
 import { Hero } from '../components/sections/Hero';
 import { Experience } from '../components/sections/Experience';
+import { Education } from '../components/sections/Education';
 import { Achievements } from '../components/sections/Achievements';
 import { Journey } from '../components/sections/Journey';
 import { Projects } from '../components/sections/Projects';
@@ -132,6 +133,7 @@ export const Home = () => (
     <Hero />
     <Journey />
     <Experience />
+    <Education />
     <Achievements />
     <Projects />
     <Community />

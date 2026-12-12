@@ -10,6 +10,7 @@ import { COLORS } from '../../styles/theme';
 const NAV_LINKS = [
   { label: 'Milestones', id: 'journey' },
   { label: 'Experience', id: 'experience' },
+  { label: 'Education',  id: 'education' },
   { label: 'Honors',     id: 'achievements' },
   { label: 'Projects',   id: 'projects' },
   { label: 'Skills',     id: 'skills' },

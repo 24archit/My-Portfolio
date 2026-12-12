@@ -13,6 +13,7 @@ const SOCIAL = [
 const NAV = [
   { label: 'Milestones', href: '#journey' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Education',  href: '#education' },
   { label: 'Honors',     href: '#achievements' },
   { label: 'Projects',   href: '#projects' },
   { label: 'Skills',     href: '#skills' },
