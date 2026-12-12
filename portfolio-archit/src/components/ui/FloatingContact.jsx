@@ -17,6 +17,7 @@ export const FloatingContact = () => {
       spacing={2}
       alignItems="center"
       sx={{
+        display: { xs: 'none', md: 'flex' },
         position: 'fixed',
         bottom: 24,
         left: 24,
