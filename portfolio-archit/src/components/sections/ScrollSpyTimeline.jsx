@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 import { COLORS } from '../../styles/theme';
 
 const SECTIONS = [
   { id: 'hero', label: 'Hero' },
   { id: 'journey', label: 'Milestones' },
   { id: 'experience', label: 'Experience' },
+  { id: 'achievements', label: 'Honors' },
   { id: 'projects', label: 'Projects' },
   { id: 'community', label: 'Community' },
   { id: 'skills', label: 'Skills' },

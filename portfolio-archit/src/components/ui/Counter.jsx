@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useInView, useSpring, useMotionValue } from 'framer-motion';
 
-export const Counter = ({ value, suffix }) => {
+export const Counter = ({ value, prefix = '', suffix = '' }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const motionValue = useMotionValue(0);
@@ -11,5 +11,5 @@ export const Counter = ({ value, suffix }) => {
   useEffect(() => { if (isInView) motionValue.set(value); }, [isInView, value, motionValue]);
   useEffect(() => { springValue.on("change", (latest) => setDisplayValue(Math.floor(latest))); }, [springValue]);
 
-  return <span ref={ref}>{displayValue}{suffix}</span>;
+  return <span ref={ref}>{prefix}{displayValue}{suffix}</span>;
 };

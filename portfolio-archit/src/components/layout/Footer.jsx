@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, Container, Typography, Stack, IconButton, Divider } from '@mui/material';
 import { GitHub, LinkedIn, Instagram, Email } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
 import { COLORS } from '../../styles/theme';
 
 const SOCIAL = [
@@ -12,9 +11,11 @@ const SOCIAL = [
 ];
 
 const NAV = [
-  { label: 'Home',       path: '/' },
-  { label: 'Experience', path: '/experience' },
-  { label: 'Projects',   path: '/projects' },
+  { label: 'Milestones', href: '#journey' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Honors',     href: '#achievements' },
+  { label: 'Projects',   href: '#projects' },
+  { label: 'Skills',     href: '#skills' },
 ];
 
 export const Footer = () => (
@@ -42,7 +43,7 @@ export const Footer = () => (
             <Box component="span" sx={{ color: COLORS.silver }}>/&gt;</Box>
           </Typography>
           <Typography variant="body2" sx={{ color: COLORS.silverDark, maxWidth: 260, lineHeight: 1.6 }}>
-            Pre-Final Year CS student at IIIT Bhubaneswar. Building scalable systems & intelligent software.
+            B.Tech CSE &apos;27 student at IIIT Bhubaneswar. Building scalable systems &amp; intelligent software.
           </Typography>
         </Box>
 
@@ -52,8 +53,8 @@ export const Footer = () => (
             Navigation
           </Typography>
           <Stack spacing={1.5}>
-            {NAV.map(({ label, path }) => (
-              <Typography key={path} component={Link} to={path} variant="body2" sx={{
+            {NAV.map(({ label, href }) => (
+              <Typography key={href} component="a" href={href} variant="body2" sx={{
                 textDecoration: 'none', color: COLORS.silver, fontWeight: 500,
                 transition: 'color 0.2s', '&:hover': { color: '#fff' },
               }}>

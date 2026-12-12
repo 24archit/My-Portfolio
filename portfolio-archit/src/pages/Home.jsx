@@ -1,17 +1,14 @@
 import React from 'react';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 import { motion } from 'framer-motion';
 import { East } from '@mui/icons-material';
 import { Hero } from '../components/sections/Hero';
 import { Experience } from '../components/sections/Experience';
+import { Achievements } from '../components/sections/Achievements';
 import { Journey } from '../components/sections/Journey';
 import { Projects } from '../components/sections/Projects';
 import { Community } from '../components/sections/Community';
 import { Skills } from '../components/sections/Skills';
-import { TechMarquee } from '../components/sections/TechMarquee';
-import { TldrSection } from '../components/sections/TldrSection';
-import { GithubActivity } from '../components/sections/GithubActivity';
 import { COLORS, METALLIC } from '../styles/theme';
 
 const ContactCTA = () => (
@@ -64,7 +61,7 @@ const ContactCTA = () => (
             },
           }} />
           <Typography sx={{ fontSize: '0.8125rem', fontWeight: 500, color: COLORS.silverLight }}>
-            Available for Summer 2026 Internships
+            Open to SWE &amp; AI Engineering Roles · Class of 2027
           </Typography>
         </Box>
 
@@ -99,7 +96,7 @@ const ContactCTA = () => (
           maxWidth: 460,
           mx: 'auto',
         }}>
-          Actively seeking internship opportunities in full-stack development and AI engineering.
+          Actively seeking software engineering and AI engineering opportunities — internships &amp; full-time roles.
         </Typography>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
@@ -133,11 +130,9 @@ const ContactCTA = () => (
 export const Home = () => (
   <Box>
     <Hero />
-    <TechMarquee />
-    <TldrSection />
     <Journey />
     <Experience />
-    <GithubActivity />
+    <Achievements />
     <Projects />
     <Community />
     <Skills />

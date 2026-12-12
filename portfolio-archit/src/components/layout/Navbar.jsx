@@ -3,29 +3,39 @@ import {
   AppBar, Toolbar, Typography, Container, Box,
   Button, IconButton, Drawer, List, ListItem, ListItemButton,
 } from '@mui/material';
-import { Link, useLocation } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { COLORS } from '../../styles/theme';
 
 const NAV_LINKS = [
-  { label: 'Home',       path: '/' },
-  { label: 'Experience', path: '/experience' },
-  { label: 'Projects',   path: '/projects' },
+  { label: 'Milestones', id: 'journey' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Honors',     id: 'achievements' },
+  { label: 'Projects',   id: 'projects' },
+  { label: 'Skills',     id: 'skills' },
 ];
 
+const scrollToSection = (id) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+};
+
 export const Navbar = () => {
-  const [scrolled, setScrolled]     = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location                    = useLocation();
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', fn);
+    window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  const handleNavClick = (id) => {
+    setMobileOpen(false);
+    scrollToSection(id);
+  };
 
   return (
     <>
@@ -33,9 +43,7 @@ export const Navbar = () => {
         position="fixed"
         elevation={0}
         sx={{
-          background: scrolled
-            ? 'rgba(0,0,0,0.75)'
-            : 'rgba(0,0,0,0.4)',
+          background: scrolled ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.4)',
           backdropFilter: 'saturate(180%) blur(24px)',
           borderBottom: `1px solid ${scrolled ? COLORS.border : 'transparent'}`,
           transition: 'all 0.3s ease',
@@ -45,8 +53,12 @@ export const Navbar = () => {
           <Toolbar disableGutters sx={{ height: 60, justifyContent: 'space-between' }}>
             {/* Logo */}
             <Typography
-              component={Link}
-              to="/"
+              component="a"
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('hero');
+              }}
               sx={{
                 textDecoration: 'none',
                 fontWeight: 700,
@@ -65,33 +77,33 @@ export const Navbar = () => {
 
             {/* Desktop links */}
             <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5 }}>
-              {NAV_LINKS.map(({ label, path }) => {
-                const active = location.pathname === path;
-                return (
-                  <Button
-                    key={path}
-                    component={Link}
-                    to={path}
-                    sx={{
-                      fontSize: '0.875rem',
-                      fontWeight: active ? 600 : 400,
-                      color: active ? '#fff' : COLORS.silver,
-                      px: 2,
-                      py: 0.75,
-                      borderRadius: '980px',
-                      background: active ? 'rgba(255,255,255,0.08)' : 'transparent',
-                      '&:hover': { background: 'rgba(255,255,255,0.07)', color: '#fff' },
-                    }}
-                  >
-                    {label}
-                  </Button>
-                );
-              })}
+              {NAV_LINKS.map(({ label, id }) => (
+                <Button
+                  key={id}
+                  href={`#${id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(id);
+                  }}
+                  sx={{
+                    fontSize: '0.875rem',
+                    fontWeight: 500,
+                    color: COLORS.silver,
+                    px: 2,
+                    py: 0.75,
+                    borderRadius: '980px',
+                    '&:hover': { background: 'rgba(255,255,255,0.07)', color: '#fff' },
+                  }}
+                >
+                  {label}
+                </Button>
+              ))}
               <Button
-                component="a"
-                href="https://linkedin.com/in/24archit"
-                target="_blank"
-                rel="noreferrer"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('contact');
+                }}
                 variant="contained"
                 size="small"
                 sx={{ ml: 1.5, px: 2.5, py: 0.875, fontSize: '0.875rem' }}
@@ -104,6 +116,7 @@ export const Navbar = () => {
             <IconButton
               sx={{ display: { md: 'none' }, color: '#fff' }}
               onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
             >
               <MenuIcon />
             </IconButton>
@@ -126,22 +139,28 @@ export const Navbar = () => {
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 2 }}>
-          <IconButton onClick={() => setMobileOpen(false)} sx={{ color: COLORS.silver }}>
+          <IconButton onClick={() => setMobileOpen(false)} sx={{ color: COLORS.silver }} aria-label="Close navigation menu">
             <CloseIcon />
           </IconButton>
         </Box>
         <List>
-          {NAV_LINKS.map(({ label, path }) => (
-            <ListItem key={path} disablePadding>
+          {NAV_LINKS.map(({ label, id }) => (
+            <ListItem key={id} disablePadding>
               <ListItemButton
-                component={Link}
-                to={path}
+                component="a"
+                href={`#${id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(id);
+                }}
                 sx={{
-                  px: 3, py: 1.5,
-                  fontWeight: location.pathname === path ? 600 : 400,
-                  color: location.pathname === path ? '#fff' : COLORS.silver,
+                  px: 3,
+                  py: 1.5,
+                  fontWeight: 500,
+                  color: COLORS.silver,
                   fontFamily: '"Inter", sans-serif',
                   fontSize: '1rem',
+                  '&:hover': { color: '#fff' },
                 }}
               >
                 {label}
@@ -150,10 +169,11 @@ export const Navbar = () => {
           ))}
           <ListItem sx={{ px: 3, pt: 2 }}>
             <Button
-              component="a"
-              href="https://linkedin.com/in/24archit"
-              target="_blank"
-              rel="noreferrer"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('contact');
+              }}
               variant="contained"
               fullWidth
             >

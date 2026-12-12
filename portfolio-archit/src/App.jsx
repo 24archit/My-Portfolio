@@ -1,12 +1,10 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './styles/theme';
 import { Layout } from './components/layout/Layout';
 import { Home } from './pages/Home';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { ExperiencePage } from './pages/ExperiencePage';
 
 function App() {
   return (
@@ -16,8 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="projects" element={<ProjectsPage />} />
-            <Route path="experience" element={<ExperiencePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </BrowserRouter>

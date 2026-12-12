@@ -5,8 +5,9 @@ import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
 
 const SKILLS = [
-  { category: 'Core Engineering',    color: COLORS.accent,  skills: ['DSA', 'OOP', 'DBMS', 'System Design', 'API Design', 'SQL', 'Caching', 'Rate Limiting'] },
-  { category: 'Full-Stack/Product',  color: COLORS.green,   skills: ['TypeScript', 'Node.js', 'Express', 'React', 'React Native', 'Capacitor', 'Supabase', 'MongoDB'] },
+  { category: 'Core Engineering',    color: COLORS.accent,  skills: ['DSA', 'OOP', 'OS', 'DBMS', 'System Design', 'API Design', 'SQL', 'Caching', 'Rate Limiting'] },
+  { category: 'Full-Stack',          color: COLORS.green,   skills: ['TypeScript / JS', 'Python', 'Node.js / Express', 'React / Capacitor', 'REST', 'JWT', 'Supabase', 'MongoDB'] },
+  { category: 'AI / ML & Data',      color: COLORS.red,     skills: ['Machine Learning', 'Deep Learning', 'PyTorch', 'OpenCV', 'Qdrant / HNSW'] },
   { category: 'Cloud & Deployment',  color: COLORS.blue,    skills: ['Docker', 'Vercel', 'Render', 'Hugging Face Spaces', 'GitHub'] },
   { category: 'Developer Tools',     color: COLORS.gold,    skills: ['Git', 'VS Code', 'Postman', 'Linux CLI'] },
   { category: 'AI Dev Tools',        color: COLORS.purple,  skills: ['Claude Code', 'Cursor', 'Codex', 'GitHub Copilot'] },
