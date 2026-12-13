@@ -10,7 +10,7 @@ const EXPERIENCE = [
     company: 'IIIT Bhubaneswar & OCAC',
     type: 'Engineering',
     date: 'Mar 2026 – Jul 2026',
-    desc: 'Architected an AI-based cattle biometric system with split GPU/CPU VMs and scaled its CV pipeline to a 300+ unit State Data Center pilot (60% → 80% accuracy).',
+    desc: 'Architected an AI-based cattle biometric system with split GPU/CPU VMs and scaled its CV pipeline to a 1000+ unit State Data Center pilot (88% → 97% accuracy).',
     color: COLORS.accent,
     logos: [
       { src: '/logo-iiit-bhubaneswar.png', alt: 'IIIT Bhubaneswar logo', wide: false },
@@ -32,7 +32,7 @@ const EXPERIENCE = [
   },
   {
     role: 'Placement Coordinator',
-    company: 'Training & Placement Cell, IIIT-B',
+    company: 'Training & Placement Cell, IIIT Bhubaneswar',
     type: 'Leadership',
     date: 'Feb 2026 – Present',
     desc: 'Coordinate campus recruitment drives, scheduling, corporate outreach, and placement/internship logistics.',

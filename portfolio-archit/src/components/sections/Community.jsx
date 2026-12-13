@@ -7,7 +7,7 @@ import { COLORS } from '../../styles/theme';
 const LEADERSHIP = [
   {
     role: 'Member',
-    org: 'GDG & GDG Cloud BBSR',
+    org: 'GDG & GDG Cloud Bhubaneswar',
     date: 'Feb 2025 – Feb 2026',
     desc: "Active in developer community workshops and cloud meetups. Earned 'Solution Challenge Badge' 2025.",
     logo: '/logo-gdg-bhubaneswar.png',
@@ -19,7 +19,7 @@ const LEADERSHIP = [
   },
   {
     role: 'Event Coordinator',
-    org: 'Advaita — IIIT-B Annual Fest',
+    org: 'Advaita — IIIT Bhubaneswar Annual Fest',
     date: 'Mar 2025',
     desc: 'Coordinated cultural events, managed logistics and ensured high student participation.',
     logo: '/logo-advaita.png',
@@ -31,7 +31,7 @@ const LEADERSHIP = [
   },
   {
     role: 'Pianist & Member',
-    org: 'IIIT-B Cultural Society',
+    org: 'IIIT Bhubaneswar Cultural Society',
     date: 'Sep 2023 – Mar 2025',
     desc: 'Performed as a pianist in the college band — creativity through music and culture.',
     logo: '/logo-cultural-society.jpeg',

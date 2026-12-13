@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography, Grid, Stack, IconButton } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { GitHub, OpenInNew } from '@mui/icons-material';
+import { GitHub, OpenInNew, AccountBalance } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
 import cattleLogo from '../../assets/project-cattle-biometric.png';
@@ -11,59 +11,58 @@ import beatyxLogo from '../../assets/project-beatyx.png';
 const PROJECTS = [
   {
     title: 'AI-Based Cattle Biometric System',
-    subtitle: 'State-Scale Computer Vision & Biometric Identity Pipeline',
+    subtitle: 'Computer Vision & Identity Pipeline',
+    sponsor: 'Government of Odisha, India Sponsored',
     buildTime: '10 Months',
     logo: cattleLogo,
     logoAlt: 'AI-Based Cattle Biometric System logo',
     replaceTitleWithLogo: false,
-    desc: 'Architected a biometric cattle-identification system separating GPU inference and CPU web workloads across VMs to cut idle compute costs. Built the highly-available computer vision pipeline and backend for a 300+ unit State Data Center pilot.',
-    tags: ['Python', 'PyTorch', 'OpenCV', 'Qdrant', 'REST API'],
+    desc: 'Split GPU inference and CPU web workloads across VMs to cut idle compute costs for a 1000+ unit State Data Center pilot.',
+    tags: ['Python', 'PyTorch', 'OpenCV', 'Qdrant', 'REST'],
     links: { github: null, live: null },
     accent: COLORS.accent,
     stats: [
-      { label: 'Live-Farm Accuracy', value: '60% → 80%', desc: 'Neural Network Optimization' },
-      { label: 'State Pilot Scale', value: '300+ Units', desc: 'State Data Center Deployed' },
-      { label: 'Workload Split', value: 'GPU / CPU', desc: 'Isolated VM Architecture' },
+      { value: '88→97%', label: 'Accuracy' },
+      { value: '1000+', label: 'Pilot Units' },
+      { value: 'GPU/CPU', label: 'Split VMs' },
     ],
   },
   {
     title: 'Sentia.ai',
-    subtitle: 'AI CRM for E-Commerce (Amazon Dataset)',
+    subtitle: 'AI CRM for E-Commerce',
     buildTime: '8 Months',
     logo: sentiaLogo,
     logoAlt: 'Sentia.ai — CRM, Reimagined with AI',
-    logoBg: 'transparent',
-    logoWidth: { xs: 190, sm: 230 },
-    logoHeight: { xs: 75, sm: 90 },
+    logoWidth: 148,
+    logoHeight: 54,
     replaceTitleWithLogo: true,
-    desc: 'Enterprise AI CRM on a decoupled 3-tier microservice architecture (Vercel Edge + Dockerized HF Spaces) isolating ML inference to cut routine support OPEX by ~70%.',
+    desc: 'Decoupled 3-tier microservice AI CRM (Vercel Edge + Dockerized HF Spaces) with Agentic Auto-Draft on Qdrant RAG.',
     tags: ['React', 'Node.js', 'FastAPI', 'MongoDB', 'Qdrant'],
     links: { github: 'https://github.com/24archit/AI-Powered-CRM-System', live: 'https://sentia.ai.24archit.in' },
     accent: COLORS.purple,
     stats: [
-      { label: 'OPEX Reduction', value: '~70%', desc: 'Automated RAG Workflows' },
-      { label: 'MTTR', value: '<2s', desc: 'From 30m via Auto-Draft' },
-      { label: 'Architecture', value: '3-Tier', desc: 'Vercel Edge + Docker HF' },
+      { value: '~70%', label: 'OPEX Cut' },
+      { value: '<2s', label: 'MTTR' },
+      { value: '3-Tier', label: 'Edge + HF' },
     ],
   },
   {
     title: 'Beatyx',
-    subtitle: 'Music Streaming & Concert Discovery Platform',
-    buildTime: '1 Year 7 Months',
+    subtitle: 'Music & Concert Platform',
+    buildTime: '1 Yr 7 Mos',
     logo: beatyxLogo,
     logoAlt: 'Beatyx — Beat the Bits',
-    logoBg: 'transparent',
-    logoWidth: { xs: 185, sm: 225 },
-    logoHeight: { xs: 76, sm: 92 },
+    logoWidth: 142,
+    logoHeight: 54,
     replaceTitleWithLogo: true,
-    desc: 'Full-stack React/Node platform packaged for Android & iOS via Capacitor, featuring 1-hour node-cache, OWASP hardening, and rate-limited sessions.',
-    tags: ['React', 'Node.js', 'Capacitor', 'MongoDB', 'Security'],
+    desc: 'Full-stack React/Node app packaged for Android & iOS via Capacitor with 1-hour node-cache, OWASP hardening, and rate-limited sessions.',
+    tags: ['React', 'Node.js', 'Capacitor', 'MongoDB', 'OWASP'],
     links: { github: 'https://github.com/24archit/project.beatyx', live: 'https://beatyx.vercel.app/' },
     accent: COLORS.green,
     stats: [
-      { label: 'Security', value: 'OWASP', desc: 'Helmet · XSS-Clean · HPP' },
-      { label: 'Sessions', value: 'Rate-Limited', desc: 'connect-mongo Horizontal Scale' },
-      { label: 'Caching', value: '1-Hour', desc: 'node-cache Reduced TTFB' },
+      { value: 'OWASP', label: 'Hardened' },
+      { value: '1-Hour', label: 'Cache' },
+      { value: 'Scaled', label: 'Sessions' },
     ],
   },
 ];
@@ -72,25 +71,25 @@ const CLIENT_WORK = [
   {
     title: 'Ship My Parcel',
     type: 'B2B Logistics API',
-    desc: 'Real-time consignment shipping & pricing backend integrating BlueDart and Movin APIs.',
+    desc: 'Real-time shipping & pricing backend via BlueDart and Movin APIs.',
     color: COLORS.blue,
   },
   {
     title: 'Madein Cart',
-    type: 'E-Commerce Platform',
-    desc: 'Production store built with Supabase and Capacitor React wrappers for mobile.',
+    type: 'E-Commerce',
+    desc: 'Cross-platform store built with Supabase and Capacitor React wrappers.',
     color: COLORS.gold,
   },
   {
     title: 'JJ-Classes & Math Super Highway',
     type: 'EdTech Portal',
-    desc: 'Student management system with multi-tier JWT auth and session-promotion flows.',
+    desc: 'Multi-tier JWT auth and session-promotion student management flows.',
     color: COLORS.green,
   },
   {
     title: 'Bowling Planet & Indocrypt 2025',
     type: 'SEO & Analytics',
-    desc: 'High-ranking marketing & international conference platforms with GA4 and Clarity.',
+    desc: 'Marketing & conference platforms instrumented with GA4 and Clarity.',
     color: COLORS.silver,
   },
 ];
@@ -98,115 +97,87 @@ const CLIENT_WORK = [
 export const Projects = () => (
   <Box id="projects" component="section" sx={{ py: { xs: 5, md: 7 }, bgcolor: '#000000', borderTop: `1px solid ${COLORS.border}` }}>
     <Container maxWidth="lg">
-      <Box sx={{ mb: 8 }}>
-        <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1.5, display: 'block', letterSpacing: '0.1em' }}>
-          Flagship Engineering
-        </Typography>
-        <Typography variant="h2" sx={{ fontSize: { xs: '2.25rem', md: '3.5rem' }, fontWeight: 700, color: '#fff', letterSpacing: '-0.04em' }}>
-          Selected Projects.
-        </Typography>
-      </Box>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        justifyContent="space-between"
+        alignItems={{ xs: 'flex-start', sm: 'flex-end' }}
+        sx={{ mb: 5 }}
+        spacing={1.5}
+      >
+        <Box>
+          <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1, display: 'block', letterSpacing: '0.1em' }}>
+            Flagship Engineering
+          </Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.75rem' }, fontWeight: 700, color: '#fff' }}>
+            Selected Projects
+          </Typography>
+        </Box>
+      </Stack>
 
-      <Stack spacing={4} sx={{ mb: 6 }}>
+      {/* Compact 3-Column Flagship Projects Grid */}
+      <Grid container spacing={2.5} sx={{ mb: 4 }}>
         {PROJECTS.map((p, i) => (
-          <motion.div
-            key={p.title}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Box
-              sx={{
-                position: 'relative',
-                background: '#050505',
-                borderRadius: { xs: '24px', md: '36px' },
-                overflow: 'hidden',
-                border: `1px solid rgba(255,255,255,0.06)`,
-                transition: 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease',
-                '&:hover': {
-                  transform: 'scale(0.992)',
-                  borderColor: alpha(p.accent, 0.35),
-                },
-              }}
+          <Grid size={{ xs: 12, md: 4 }} key={p.title}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              style={{ height: '100%' }}
             >
               <Box
                 sx={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: `radial-gradient(circle at 80% 0%, ${alpha(p.accent, 0.12)} 0%, transparent 60%)`,
-                  pointerEvents: 'none',
+                  height: '100%',
+                  position: 'relative',
+                  background: '#050505',
+                  borderRadius: '22px',
+                  overflow: 'hidden',
+                  border: `1px solid rgba(255,255,255,0.06)`,
+                  p: 3,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  transition: 'transform 0.35s ease, border-color 0.35s ease',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    borderColor: alpha(p.accent, 0.38),
+                  },
                 }}
-              />
+              >
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: `radial-gradient(circle at top right, ${alpha(p.accent, 0.12)} 0%, transparent 65%)`,
+                    pointerEvents: 'none',
+                  }}
+                />
 
-              <Box sx={{ p: { xs: 3.5, md: 6.5 }, position: 'relative', zIndex: 1 }}>
-                <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
-                  <Grid size={{ xs: 12, md: 7 }}>
-                    {(p.links.github || p.links.live) && (
-                      <Stack direction="row" spacing={1} sx={{ mb: 3 }}>
-                        {p.links.github && (
-                          <IconButton
-                            component="a"
-                            href={p.links.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            size="small"
-                            aria-label={`${p.title} GitHub`}
-                            sx={{
-                              color: COLORS.silver,
-                              background: 'rgba(255,255,255,0.05)',
-                              border: `1px solid rgba(255,255,255,0.1)`,
-                              width: 36,
-                              height: 36,
-                              '&:hover': { color: '#fff', background: 'rgba(255,255,255,0.1)' },
-                            }}
-                          >
-                            <GitHub sx={{ fontSize: 18 }} />
-                          </IconButton>
-                        )}
-                        {p.links.live && (
-                          <IconButton
-                            component="a"
-                            href={p.links.live}
-                            target="_blank"
-                            rel="noreferrer"
-                            size="small"
-                            aria-label={`${p.title} Live`}
-                            sx={{
-                              color: COLORS.silver,
-                              background: 'rgba(255,255,255,0.05)',
-                              border: `1px solid rgba(255,255,255,0.1)`,
-                              width: 36,
-                              height: 36,
-                              '&:hover': { color: '#fff', background: 'rgba(255,255,255,0.1)' },
-                            }}
-                          >
-                            <OpenInNew sx={{ fontSize: 18 }} />
-                          </IconButton>
-                        )}
-                      </Stack>
-                    )}
+                {/* Top-Right Background Numbering */}
+                <Typography
+                  aria-hidden="true"
+                  sx={{
+                    position: 'absolute',
+                    top: 6,
+                    right: 16,
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: { xs: '3.75rem', md: '4.5rem' },
+                    fontWeight: 800,
+                    lineHeight: 1,
+                    letterSpacing: '-0.05em',
+                    color: alpha(p.accent, 0.1),
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                    zIndex: 0,
+                  }}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </Typography>
 
+                <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  {/* Header Row: Logo/Title (top-right clear for watermark) */}
+                  <Box sx={{ mb: 2, minHeight: 56, pr: 6, display: 'flex', alignItems: 'center' }}>
                     {p.replaceTitleWithLogo ? (
-                      <Box
-                        sx={{
-                          mb: 2,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          width: p.logoWidth,
-                          height: p.logoHeight,
-                          maxWidth: '100%',
-                          ...(p.logoBg !== 'transparent'
-                            ? {
-                                bgcolor: p.logoBg,
-                                px: 2,
-                                py: 1,
-                                borderRadius: '16px',
-                                border: `1px solid ${alpha(p.accent, 0.35)}`,
-                              }
-                            : {}),
-                        }}
-                      >
+                      <Box sx={{ width: p.logoWidth, height: p.logoHeight, maxWidth: '100%', display: 'flex', alignItems: 'center' }}>
                         <Box
                           component="img"
                           src={p.logo}
@@ -221,78 +192,128 @@ export const Projects = () => (
                         />
                       </Box>
                     ) : (
-                      <Stack
-                        direction={{ xs: 'column', sm: 'row' }}
-                        alignItems={{ xs: 'flex-start', sm: 'center' }}
-                        spacing={2.25}
-                        sx={{ mb: 1.5 }}
-                      >
-                        {p.logo && (
-                          <Box
-                            sx={{
-                              width: { xs: 68, md: 76 },
-                              height: { xs: 68, md: 76 },
-                              borderRadius: '20px',
-                              bgcolor: '#F8F8FA',
-                              p: '6px',
-                              border: `1.5px solid ${alpha(p.accent, 0.4)}`,
-                              boxShadow: `0 8px 24px rgba(0,0,0,0.45)`,
-                              flexShrink: 0,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              overflow: 'hidden',
-                            }}
-                          >
-                            <Box
-                              component="img"
-                              src={p.logo}
-                              alt={p.logoAlt}
-                              sx={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'contain',
-                                display: 'block',
-                              }}
-                            />
-                          </Box>
-                        )}
-                        <Typography
-                          variant="h3"
+                      <Stack direction="row" alignItems="center" spacing={1.5}>
+                        <Box
                           sx={{
-                            fontWeight: 700,
-                            fontSize: { xs: '1.85rem', md: '2.65rem' },
-                            letterSpacing: '-0.04em',
-                            lineHeight: 1.1,
-                            background: `linear-gradient(180deg, #FFFFFF 0%, ${COLORS.silverLight} 100%)`,
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
+                            width: 48,
+                            height: 48,
+                            borderRadius: '13px',
+                            bgcolor: '#F8F8FA',
+                            p: '4px',
+                            border: `1.5px solid ${alpha(p.accent, 0.4)}`,
+                            flexShrink: 0,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden',
                           }}
                         >
+                          <Box
+                            component="img"
+                            src={p.logo}
+                            alt={p.logoAlt}
+                            sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                          />
+                        </Box>
+                        <Typography variant="h6" sx={{ fontWeight: 700, color: '#fff', fontSize: '1.05rem', lineHeight: 1.2 }}>
                           {p.title}
                         </Typography>
                       </Stack>
                     )}
+                  </Box>
 
-                    <Typography variant="h6" sx={{ color: p.accent, mb: 2.5, fontWeight: 500, fontSize: '1.0625rem' }}>
+                  {/* Subtitle + Build Duration */}
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="baseline"
+                    spacing={1}
+                    sx={{ mb: 1.5, pb: 1.5, borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+                  >
+                    <Typography sx={{ color: p.accent, fontWeight: 600, fontSize: '0.8125rem' }}>
                       {p.subtitle}
                     </Typography>
-
-                    <Typography variant="body1" sx={{ color: COLORS.silver, lineHeight: 1.65, mb: 4, fontSize: '1rem', maxWidth: 580 }}>
-                      {p.desc}
+                    <Typography
+                      sx={{
+                        color: COLORS.silverLight,
+                        fontWeight: 700,
+                        fontSize: '0.75rem',
+                        fontFamily: '"Fira Code", monospace',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {p.buildTime}
                     </Typography>
+                  </Stack>
 
-                    <Stack direction="row" flexWrap="wrap" gap={1}>
+                  {/* Optional Institutional Sponsor Tag */}
+                  {p.sponsor && (
+                    <Box
+                      sx={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 0.75,
+                        alignSelf: 'flex-start',
+                        px: 1.5,
+                        py: 0.45,
+                        mb: 1.75,
+                        borderRadius: '980px',
+                        bgcolor: alpha(COLORS.gold, 0.08),
+                        border: `1px solid ${alpha(COLORS.gold, 0.28)}`,
+                      }}
+                    >
+                      <AccountBalance sx={{ fontSize: 13, color: COLORS.gold }} />
+                      <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: COLORS.gold, letterSpacing: '0.01em' }}>
+                        {p.sponsor}
+                      </Typography>
+                    </Box>
+                  )}
+
+                  {/* Description */}
+                  <Typography variant="body2" sx={{ color: COLORS.silver, lineHeight: 1.6, mb: 2.5, flexGrow: 1, fontSize: '0.875rem' }}>
+                    {p.desc}
+                  </Typography>
+
+                  {/* Compact 3-Column Metrics Strip */}
+                  <Box
+                    sx={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(3, 1fr)',
+                      gap: 1,
+                      py: 1.75,
+                      px: 1.5,
+                      mb: 2.25,
+                      borderRadius: '14px',
+                      bgcolor: 'rgba(255,255,255,0.025)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                    }}
+                  >
+                    {p.stats.map((stat) => (
+                      <Box key={stat.label} sx={{ textAlign: 'center' }}>
+                        <Typography sx={{ fontSize: '0.9375rem', fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>
+                          {stat.value}
+                        </Typography>
+                        <Typography sx={{ fontSize: '0.6875rem', color: COLORS.silverDark, mt: 0.25 }}>
+                          {stat.label}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+
+                  {/* Footer Row: Compact Tags + Action Links */}
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1}>
+                    <Stack direction="row" flexWrap="wrap" gap={0.75}>
                       {p.tags.map((tag) => (
                         <Box
                           key={tag}
                           sx={{
-                            px: 1.75,
-                            py: 0.625,
+                            px: 1.25,
+                            py: 0.35,
                             borderRadius: '980px',
                             background: 'rgba(255,255,255,0.03)',
                             border: `1px solid rgba(255,255,255,0.08)`,
-                            fontSize: '0.8125rem',
+                            fontSize: '0.72rem',
                             fontWeight: 600,
                             color: COLORS.silverLight,
                           }}
@@ -301,92 +322,82 @@ export const Projects = () => (
                         </Box>
                       ))}
                     </Stack>
-                  </Grid>
 
-                  <Grid size={{ xs: 12, md: 5 }}>
-                    <Box
-                      sx={{
-                        background: 'rgba(255,255,255,0.02)',
-                        border: '1px solid rgba(255,255,255,0.05)',
-                        borderRadius: '22px',
-                        p: 3.5,
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="baseline"
-                        sx={{
-                          pb: 2,
-                          mb: 3,
-                          borderBottom: '1px solid rgba(255,255,255,0.07)',
-                        }}
-                      >
-                        <Typography variant="overline" sx={{ color: COLORS.silverDark, letterSpacing: '0.1em' }}>
-                          Time Invested
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: '1.0625rem',
-                            fontWeight: 700,
-                            color: '#fff',
-                            letterSpacing: '-0.015em',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {p.buildTime}
-                        </Typography>
+                    {(p.links.github || p.links.live) && (
+                      <Stack direction="row" spacing={0.75} sx={{ flexShrink: 0, ml: 'auto' }}>
+                        {p.links.github && (
+                          <IconButton
+                            component="a"
+                            href={p.links.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            size="small"
+                            aria-label={`${p.title} GitHub`}
+                            sx={{
+                              color: COLORS.silver,
+                              background: 'rgba(255,255,255,0.05)',
+                              border: `1px solid rgba(255,255,255,0.1)`,
+                              width: 30,
+                              height: 30,
+                              '&:hover': { color: '#fff', background: 'rgba(255,255,255,0.12)' },
+                            }}
+                          >
+                            <GitHub sx={{ fontSize: 15 }} />
+                          </IconButton>
+                        )}
+                        {p.links.live && (
+                          <IconButton
+                            component="a"
+                            href={p.links.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            size="small"
+                            aria-label={`${p.title} Live`}
+                            sx={{
+                              color: COLORS.silver,
+                              background: 'rgba(255,255,255,0.05)',
+                              border: `1px solid rgba(255,255,255,0.1)`,
+                              width: 30,
+                              height: 30,
+                              '&:hover': { color: '#fff', background: 'rgba(255,255,255,0.12)' },
+                            }}
+                          >
+                            <OpenInNew sx={{ fontSize: 15 }} />
+                          </IconButton>
+                        )}
                       </Stack>
-
-                      <Stack spacing={3}>
-                        {p.stats.map((stat) => (
-                          <Box key={stat.label}>
-                            <Typography sx={{ fontSize: '1.75rem', fontWeight: 700, color: '#fff', lineHeight: 1, letterSpacing: '-0.02em', mb: 0.5 }}>
-                              {stat.value}
-                            </Typography>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600, color: p.accent }}>
-                              {stat.label}{' '}
-                              <Box component="span" sx={{ color: COLORS.silverDark, fontWeight: 400 }}>
-                                · {stat.desc}
-                              </Box>
-                            </Typography>
-                          </Box>
-                        ))}
-                      </Stack>
-                    </Box>
-                  </Grid>
-                </Grid>
+                    )}
+                  </Stack>
+                </Box>
               </Box>
-            </Box>
-          </motion.div>
+            </motion.div>
+          </Grid>
         ))}
-      </Stack>
+      </Grid>
 
       {/* Compact Client & Freelance Shipped Work */}
-      <Typography variant="overline" sx={{ color: COLORS.silverDark, mb: 2.5, display: 'block', letterSpacing: '0.1em' }}>
+      <Typography variant="overline" sx={{ color: COLORS.silverDark, mb: 2, display: 'block', letterSpacing: '0.1em' }}>
         Client &amp; Freelance Shipped Work
       </Typography>
-      <Grid container spacing={2.5}>
+      <Grid container spacing={2}>
         {CLIENT_WORK.map((item, idx) => (
           <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.title}>
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
               style={{ height: '100%' }}
             >
               <Box
                 sx={{
                   height: '100%',
+                  position: 'relative',
+                  overflow: 'hidden',
                   background: COLORS.surface1,
                   border: `1px solid ${COLORS.border}`,
-                  borderRadius: '18px',
-                  p: 3,
+                  borderRadius: '16px',
+                  p: 2.25,
                   transition: 'all 0.25s ease',
                   '&:hover': {
                     borderColor: alpha(item.color, 0.35),
@@ -394,13 +405,31 @@ export const Projects = () => (
                   },
                 }}
               >
-                <Typography sx={{ fontSize: '0.6875rem', fontWeight: 700, color: item.color, textTransform: 'uppercase', letterSpacing: '0.08em', mb: 0.75, fontFamily: '"Fira Code", monospace' }}>
+                <Typography
+                  aria-hidden="true"
+                  sx={{
+                    position: 'absolute',
+                    top: 6,
+                    right: 12,
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: '2.25rem',
+                    fontWeight: 800,
+                    lineHeight: 1,
+                    letterSpacing: '-0.05em',
+                    color: alpha(item.color, 0.1),
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                  }}
+                >
+                  {String(idx + 1).padStart(2, '0')}
+                </Typography>
+                <Typography sx={{ fontSize: '0.65rem', fontWeight: 700, color: item.color, textTransform: 'uppercase', letterSpacing: '0.08em', mb: 0.5, fontFamily: '"Fira Code", monospace', position: 'relative' }}>
                   {item.type}
                 </Typography>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#fff', fontSize: '0.9375rem', mb: 1 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#fff', fontSize: '0.9rem', mb: 0.5, position: 'relative' }}>
                   {item.title}
                 </Typography>
-                <Typography variant="caption" sx={{ color: COLORS.silver, lineHeight: 1.55, display: 'block' }}>
+                <Typography variant="caption" sx={{ color: COLORS.silver, lineHeight: 1.5, display: 'block', position: 'relative' }}>
                   {item.desc}
                 </Typography>
               </Box>

@@ -11,7 +11,7 @@ const BANNER_SRC = '/hero-banner.png';
 const STATS = [
   { value: 1900, prefix: '',     suffix: '+',   label: 'LeetCode Rating',  sub: 'Top 4% Globally' },
   { value: 10,   prefix: 'AIR ', suffix: '',    label: "Naukri EROH'26",   sub: 'Top 0.01% of 130,000+ · Campus Scholar' },
-  { value: 8,    prefix: '',     suffix: '.43', label: 'CGPA at IIIT-B',   sub: 'Computer Science, Class of 2027' },
+  { value: 8,    prefix: '',     suffix: '.43', label: 'CGPA at IIIT Bhubaneswar', sub: 'Computer Science, Class of 2027' },
 ];
 
 const SOCIAL = [

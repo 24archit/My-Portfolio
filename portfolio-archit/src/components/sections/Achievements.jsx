@@ -13,7 +13,6 @@ const FEATURED_HONORS = [
     subtitle: "Engineers' Ring of Honour 2026 · Naukri Campus × ZS",
     badge: 'AIR 10 · Top 0.01%',
     date: '07 Dec 2026',
-    certId: '6b169b2ea7578b32dc0db84e',
     image: '/cert-naukri-eroh-2026.jpg',
     imageAlt: "Naukri Campus Engineers' Ring of Honour 2026 Certificate — Archit Mishra",
     desc: "Secured AIR 10 out of ~130,000+ participants nationwide (Top 0.01% of engineers across IITs, NITs, IIITs, and BITS). Recognized among 16 Naukri Campus Scholars with a 1-semester academic fee scholarship.",
@@ -25,7 +24,6 @@ const FEATURED_HONORS = [
     subtitle: 'Prompt the Future · Flipkart Early Careers',
     badge: 'National Semi-Finalist',
     date: '25 Sep 2026',
-    certId: null,
     image: '/cert-flipkart-grid-8.png',
     imageAlt: 'Flipkart GRiD 8.0 National Semi-Finalist Certificate — Archit Mishra',
     desc: 'Achieved National Semi-Finalist status in Flipkart GRiD 8.0 ("Prompt the Future"), representing IIIT Bhubaneswar in Flipkart\'s premier national engineering challenge.',
@@ -211,7 +209,7 @@ export const Achievements = () => {
                       {item.desc}
                     </Typography>
 
-                    <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: item.certId ? 2.5 : 0 }}>
+                    <Stack direction="row" flexWrap="wrap" gap={1}>
                       {item.highlights.map((tag) => (
                         <Box
                           key={tag}
@@ -230,21 +228,6 @@ export const Achievements = () => {
                         </Box>
                       ))}
                     </Stack>
-
-                    {item.certId && (
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: COLORS.silverDark,
-                          fontFamily: '"Fira Code", monospace',
-                          pt: 2,
-                          borderTop: `1px solid ${COLORS.border}`,
-                          display: 'block',
-                        }}
-                      >
-                        Certificate ID: {item.certId}
-                      </Typography>
-                    )}
                   </Box>
                 </Box>
               </motion.div>
@@ -276,7 +259,6 @@ export const Achievements = () => {
                 </Typography>
                 <Typography variant="caption" sx={{ color: COLORS.silver }}>
                   {selectedCert.subtitle} · {selectedCert.date}
-                  {selectedCert.certId ? ` · ID: ${selectedCert.certId}` : ''}
                 </Typography>
               </Box>
               <IconButton onClick={() => setSelectedCert(null)} aria-label="Close certificate preview" sx={{ color: COLORS.silver }}>
