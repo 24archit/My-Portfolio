@@ -16,6 +16,7 @@ const NAV = [
   { label: 'Education',  href: '#education' },
   { label: 'Honors',     href: '#achievements' },
   { label: 'Projects',   href: '#projects' },
+  { label: 'Open Source', href: '#open-source' },
   { label: 'Skills',     href: '#skills' },
 ];
 

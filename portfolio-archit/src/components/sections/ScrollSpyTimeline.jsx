@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Honors' },
   { id: 'projects', label: 'Projects' },
+  { id: 'open-source', label: 'Open Source' },
   { id: 'community', label: 'Community' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },

@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Education',  id: 'education' },
   { label: 'Honors',     id: 'achievements' },
   { label: 'Projects',   id: 'projects' },
+  { label: 'Open Source', id: 'open-source' },
   { label: 'Skills',     id: 'skills' },
 ];
 
@@ -90,7 +91,8 @@ export const Navbar = () => {
                     fontSize: '0.875rem',
                     fontWeight: 500,
                     color: COLORS.silver,
-                    px: 2,
+                    px: { md: 1.25, lg: 2 },
+                    whiteSpace: 'nowrap',
                     py: 0.75,
                     borderRadius: '980px',
                     '&:hover': { background: 'rgba(255,255,255,0.07)', color: '#fff' },
