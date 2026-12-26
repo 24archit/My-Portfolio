@@ -1,66 +1,82 @@
 import { useEffect, useState } from 'react';
 
-const API = 'https://api.github.com';
-const QUERY = 'repo:stdlib-js/stdlib author:24archit';
-const CACHE_KEY = 'stdlib-stats';
+const URL = 'https://api.github.com/search/issues?per_page=100&sort=created&order=asc&q='
+  + encodeURIComponent('repo:stdlib-js/stdlib author:24archit');
+const CACHE_KEY = 'stdlib-work';
 const CACHE_MS = 60 * 60 * 1000; // 1 hour
 
-// Shown while loading, or if GitHub is unavailable (last updated: 2026-12-20).
-const FALLBACK = { opened: 11, merged: 5, issues: 2, entropyMerged: false };
-
-const getJSON = async (url) => {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`GitHub API responded with ${res.status}`);
-  return res.json();
+// Friendlier names for known contributions; anything newer falls back to its GitHub title.
+const TITLES = {
+  10041: 'Hypergeometric entropy in JavaScript and C',
+  17645: 'Refactor hypergeometric mean',
+  17646: 'Refactor hypergeometric variance',
+  17647: 'Accuracy loss in hypergeometric pmf',
+  17683: 'Refactor hypergeometric skewness',
+  17684: 'Refactor hypergeometric kurtosis',
+  17685: 'Refactor hypergeometric mode',
+  17686: 'Proposal: negative binomial entropy',
+  17823: 'Test fixtures for Gumbel mgf',
+  17881: 'Improve accuracy of hypergeometric pmf',
 };
 
-const count = async (filter) => {
-  const q = encodeURIComponent(`${QUERY} ${filter}`);
-  const { total_count: total } = await getJSON(`${API}/search/issues?per_page=1&q=${q}`);
-  if (!Number.isInteger(total)) throw new Error('Unexpected GitHub API response');
-  return total;
+// Shown while loading, or if GitHub is unavailable (last updated: 2026-12-26).
+const FALLBACK = [
+  [10041, 'review'], [17645, 'merged'], [17646, 'merged'], [17647, 'issue'], [17683, 'merged'],
+  [17684, 'merged'], [17685, 'merged'], [17686, 'issue'], [17823, 'review'], [17881, 'review'],
+].map(([number, status]) => ({ number, status, title: TITLES[number] }));
+
+const statusOf = (item) => {
+  if (!item.pull_request) return 'issue';
+  if (item.pull_request.merged_at) return 'merged';
+  return item.state === 'open' ? 'review' : 'closed';
+};
+
+const load = async () => {
+  const res = await fetch(URL);
+  if (!res.ok) throw new Error(`GitHub API responded with ${res.status}`);
+  const { items } = await res.json();
+  if (!Array.isArray(items) || items.length === 0) throw new Error('Unexpected GitHub API response');
+  return items
+    .map((item) => ({
+      number: item.number,
+      status: statusOf(item),
+      title: TITLES[item.number] ?? item.title.replace(/`/g, '').replace(/^(\w+|\[\w+\]):\s*/, ''),
+    }))
+    .filter(({ status }) => status !== 'closed');
 };
 
 const readCache = () => {
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-    return cached && Date.now() - cached.time < CACHE_MS ? cached.stats : null;
+    return cached && Date.now() - cached.time < CACHE_MS ? cached.work : null;
   } catch {
     return null;
   }
 };
 
-const writeCache = (stats) => {
+const writeCache = (work) => {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), stats }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), work }));
   } catch {
     // Storage is unavailable (e.g., private browsing).
   }
 };
 
-/** Returns stdlib contribution stats, refreshed from GitHub at most once an hour per visitor. */
+/** Returns stdlib contributions, oldest first, refreshed from GitHub at most once an hour per visitor. */
 export const useStdlibStats = () => {
-  const [stats, setStats] = useState(() => readCache() ?? FALLBACK);
+  const [work, setWork] = useState(() => readCache() ?? FALLBACK);
 
   useEffect(() => {
     if (readCache()) return undefined;
     let active = true;
-
-    Promise.all([
-      count('is:pr'),
-      count('is:pr is:merged'),
-      count('is:issue'),
-      getJSON(`${API}/repos/stdlib-js/stdlib/pulls/10041`),
-    ])
-      .then(([opened, merged, issues, entropy]) => {
-        const latest = { opened, merged, issues, entropyMerged: Boolean(entropy.merged) };
+    load()
+      .then((latest) => {
         writeCache(latest);
-        if (active) setStats(latest);
+        if (active) setWork(latest);
       })
       .catch(() => {}); // Keep the fallback values.
-
     return () => { active = false; };
   }, []);
 
-  return stats;
+  return work;
 };

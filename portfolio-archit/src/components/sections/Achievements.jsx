@@ -6,6 +6,7 @@ import { alpha } from '@mui/material/styles';
 import { Verified, ZoomIn, Close } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Tilt } from '../ui/Tilt';
 
 const FEATURED_HONORS = [
   {
@@ -67,7 +68,7 @@ export const Achievements = () => {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.55, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ height: '100%' }}
-              >
+              ><Tilt>
                 <Box
                   sx={{
                     height: '100%',
@@ -230,7 +231,7 @@ export const Achievements = () => {
                     </Stack>
                   </Box>
                 </Box>
-              </motion.div>
+              </Tilt></motion.div>
             </Grid>
           ))}
         </Grid>

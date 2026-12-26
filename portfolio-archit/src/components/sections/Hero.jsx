@@ -5,8 +5,7 @@ import { GitHub, LinkedIn, Email, East } from '@mui/icons-material';
 import { motion, useReducedMotion } from 'framer-motion';
 import { COLORS, METALLIC } from '../../styles/theme';
 import { Counter } from '../ui/Counter';
-
-const BANNER_SRC = '/hero-banner.png';
+import { Stage } from '../three/Stage';
 
 const STATS = [
   { value: 1900, prefix: '',     suffix: '+',   label: 'LeetCode Rating',  sub: 'Top 4% Globally' },
@@ -77,26 +76,25 @@ export const Hero = () => {
                 bgcolor: '#03060E',
               }}
             >
-              <Box
-                component="img"
-                src={BANNER_SRC}
-                alt="Archit Mishra — Building Skills, Building Success"
-                sx={{
-                  width: '100%',
-                  height: { xs: 115, sm: 165, md: 215 },
-                  objectFit: 'cover',
-                  objectPosition: 'right center',
-                  display: 'block',
-                }}
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 45%)',
-                  pointerEvents: 'none',
-                }}
-              />
+              <Box sx={{ position: 'relative', height: { xs: 150, sm: 200, md: 260 }, background: `radial-gradient(ellipse 55% 90% at 38% 50%, ${alpha(COLORS.blue, 0.2)}, transparent 70%)` }}>
+                <Stage scene="ribbon" style={{ position: 'absolute', inset: 0 }} />
+                <Box sx={{
+                  position: 'absolute', inset: 0, pointerEvents: 'none',
+                  background: 'linear-gradient(to left, rgba(0,2,14,0.72) 0%, rgba(0,2,14,0.5) 38%, transparent 62%)',
+                }} />
+                <Box sx={{
+                  position: 'absolute', right: { xs: 20, sm: 40, md: 64 }, top: '50%',
+                  transform: 'translateY(-50%)', color: '#fff',
+                }}>
+                  <Typography component="p" sx={{ color: 'inherit', fontSize: { xs: '1.25rem', sm: '2rem', md: '2.75rem' }, fontWeight: 300, lineHeight: 1.12, letterSpacing: '-0.02em' }}>
+                    Building Skills
+                    <Box component="strong" sx={{ display: 'block', fontWeight: 700 }}>Building Success</Box>
+                  </Typography>
+                  <Typography component="a" href="mailto:architmishra016@gmail.com" sx={{ display: 'inline-block', mt: { xs: 0.5, md: 1.5 }, color: COLORS.silverLight, fontSize: { xs: '0.75rem', md: '0.9375rem' }, fontWeight: 500, textDecoration: 'none', '&:hover': { color: '#fff' } }}>
+                    architmishra016@gmail.com
+                  </Typography>
+                </Box>
+              </Box>
             </Box>
 
             {/* Overlapping Floating Avatar on Bottom-Left */}
@@ -206,7 +204,7 @@ export const Hero = () => {
             </Box>
 
             {/* CTAs */}
-            <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" sx={{ gap: 1.5, flexShrink: 0 }}>
+            <Stack direction="row" spacing={1.5} useFlexGap alignItems="center" flexWrap="wrap" sx={{ flexShrink: 0 }}>
               <Button
                 component="a"
                 href="#projects"

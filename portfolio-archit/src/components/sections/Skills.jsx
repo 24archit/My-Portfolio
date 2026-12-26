@@ -1,8 +1,8 @@
-import React from 'react';
-import { Box, Container, Typography, Grid, Stack } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Container, Typography, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Stage } from '../three/Stage';
 
 const SKILLS = [
   { category: 'Core Engineering',    color: COLORS.accent,  skills: ['DSA', 'OOP', 'OS', 'DBMS', 'System Design', 'API Design', 'SQL', 'Caching', 'Rate Limiting'] },
@@ -13,10 +13,12 @@ const SKILLS = [
   { category: 'AI Dev Tools',        color: COLORS.purple,  skills: ['Claude Code', 'Cursor', 'Codex', 'GitHub Copilot'] },
 ];
 
-export const Skills = () => (
-  <Box id="skills" component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: COLORS.black }}>
-    <Container maxWidth="lg">
-      <Box sx={{ mb: 8 }}>
+export const Skills = () => {
+  const [active, setActive] = useState(null);
+
+  return (
+    <Box id="skills" component="section" sx={{ py: { xs: 6, md: 10 }, bgcolor: COLORS.black, overflow: 'hidden' }}>
+      <Container maxWidth="lg">
         <Typography variant="overline" sx={{ color: COLORS.silver, mb: 1.5, display: 'block' }}>
           Technical Skills
         </Typography>
@@ -26,59 +28,48 @@ export const Skills = () => (
             Speed, scale, and intelligence — from low-level optimisation to production AI deployment.
           </Typography>
         </Stack>
-      </Box>
 
-      <Grid container spacing={2.5}>
-        {SKILLS.map((cat, i) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
-              style={{ height: '100%' }}
-            >
-              <Box sx={{
-                background: COLORS.surface1,
-                border: `1px solid ${COLORS.border}`,
-                borderRadius: '18px',
-                p: 3.5,
-                height: '100%',
-                transition: 'all 0.3s ease',
-                '&:hover': {
-                  borderColor: alpha(cat.color, 0.35),
-                  boxShadow: `0 0 40px ${alpha(cat.color, 0.1)}, 0 8px 30px rgba(0,0,0,0.3)`,
-                  transform: 'translateY(-4px)',
-                },
-              }}>
-                <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
-                  <Box sx={{
-                    width: 8, height: 8, borderRadius: '50%', bgcolor: cat.color, flexShrink: 0,
-                    boxShadow: `0 0 8px ${cat.color}`,
-                  }} />
-                  <Typography variant="overline" sx={{ color: cat.color, letterSpacing: '0.1em' }}>
-                    {cat.category}
+        <Box
+          sx={{
+            display: 'grid', alignItems: 'center', mt: { xs: 2, md: 3 }, gap: { xs: 2, md: 6 },
+            gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'minmax(0,5fr) minmax(0,6fr)' },
+          }}
+        >
+          <Stage scene="processor" groups={SKILLS} active={active} style={{ height: 'clamp(360px, 46vw, 600px)' }} />
+
+          {/* Rows run top to bottom in the same order as the layers */}
+          <Box onMouseLeave={() => setActive(null)}>
+            {SKILLS.map(({ category, color, skills }, i) => {
+              const on = active === i;
+              return (
+                <Box
+                  key={category}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  sx={{
+                    py: 1.75, px: 2.5, borderRadius: '18px',
+                    border: `1px solid ${on ? alpha(color, 0.4) : 'transparent'}`,
+                    background: on ? alpha(color, 0.09) : 'transparent',
+                    opacity: active === null || on ? 1 : 0.55,
+                    transition: 'background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease',
+                  }}
+                >
+                  <Typography component="h3" sx={{ color, fontWeight: 700, fontSize: '0.9375rem', mb: 0.5 }}>
+                    {category}
                   </Typography>
-                </Stack>
-                <Stack direction="row" flexWrap="wrap" gap={1}>
-                  {cat.skills.map(skill => (
-                    <Box key={skill} sx={{
-                      px: 1.75, py: 0.625, borderRadius: '980px',
-                      background: alpha(cat.color, 0.07),
-                      border: `1px solid ${alpha(cat.color, 0.15)}`,
-                      fontSize: '0.8125rem', fontWeight: 600,
-                      color: COLORS.silverLight,
-                      transition: 'all 0.2s',
-                      '&:hover': { background: alpha(cat.color, 0.15), color: cat.color, borderColor: alpha(cat.color, 0.3) },
-                    }}>
-                      {skill}
-                    </Box>
-                  ))}
-                </Stack>
-              </Box>
-            </motion.div>
-          </Grid>
-        ))}
-      </Grid>
-    </Container>
-  </Box>
-);
+                  <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 0.25 }}>
+                    {skills.map((skill) => (
+                      <Box component="li" key={skill} sx={{ color: '#fff', fontWeight: 600, fontSize: { xs: '1rem', md: '1.125rem' }, letterSpacing: '-0.01em', lineHeight: 1.5 }}>
+                        {skill}
+                      </Box>
+                    ))}
+                  </Box>
+                </Box>
+              );
+            })}
+          </Box>
+        </Box>
+      </Container>
+    </Box>
+  );
+};
