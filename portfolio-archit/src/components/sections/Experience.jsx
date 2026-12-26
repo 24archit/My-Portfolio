@@ -3,6 +3,7 @@ import { Box, Container, Typography, Stack, Chip, Grid } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Tilt } from '../ui/Tilt';
 
 const EXPERIENCE = [
   {
@@ -65,7 +66,7 @@ export const Experience = () => (
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{ height: '100%' }}
-            >
+            ><Tilt>
               <Box
                 sx={{
                   height: '100%',
@@ -190,7 +191,7 @@ export const Experience = () => (
                   </Typography>
                 </Box>
               </Box>
-            </motion.div>
+            </Tilt></motion.div>
           </Grid>
         ))}
       </Grid>

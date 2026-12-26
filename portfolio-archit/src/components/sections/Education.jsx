@@ -3,6 +3,7 @@ import { Box, Container, Typography, Grid, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Tilt } from '../ui/Tilt';
 
 const ORANGE = '#FF9F0A';
 
@@ -58,7 +59,7 @@ export const Education = () => (
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{ height: '100%' }}
-            >
+            ><Tilt>
               <Box
                 sx={{
                   height: '100%',
@@ -157,7 +158,7 @@ export const Education = () => (
                   </Box>
                 </Box>
               </Box>
-            </motion.div>
+            </Tilt></motion.div>
           </Grid>
         ))}
       </Grid>

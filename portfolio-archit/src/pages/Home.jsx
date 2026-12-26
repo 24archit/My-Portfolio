@@ -11,6 +11,7 @@ import { Projects } from '../components/sections/Projects';
 import { OpenSource } from '../components/sections/OpenSource';
 import { Community } from '../components/sections/Community';
 import { Skills } from '../components/sections/Skills';
+import { Stage } from '../components/three/Stage';
 import { COLORS, METALLIC } from '../styles/theme';
 
 const ContactCTA = () => (
@@ -32,6 +33,8 @@ const ContactCTA = () => (
       background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(94,92,230,0.15) 0%, transparent 65%)',
       pointerEvents: 'none',
     }} />
+
+    <Stage scene="ribbon" style={{ position: 'absolute', inset: 0, opacity: 0.55, maskImage: 'radial-gradient(ellipse 48% 62% at 50% 50%, rgba(0,0,0,0.12) 45%, black 100%)' }} />
 
     {/* Top border line */}
     <Box sx={{

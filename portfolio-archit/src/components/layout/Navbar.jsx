@@ -5,7 +5,9 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import { motion, useScroll } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { useActiveSection } from '../../hooks/useActiveSection';
 
 const NAV_LINKS = [
   { label: 'Milestones', id: 'journey' },
@@ -27,6 +29,8 @@ const scrollToSection = (id) => {
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const active = useActiveSection();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 12);
@@ -87,10 +91,12 @@ export const Navbar = () => {
                     e.preventDefault();
                     handleNavClick(id);
                   }}
+                  aria-current={active === id ? 'location' : undefined}
                   sx={{
                     fontSize: '0.875rem',
                     fontWeight: 500,
-                    color: COLORS.silver,
+                    color: active === id ? '#fff' : COLORS.silver,
+                    background: active === id ? 'rgba(255,255,255,0.09)' : 'transparent',
                     px: { md: 1.25, lg: 2 },
                     whiteSpace: 'nowrap',
                     py: 0.75,
@@ -125,6 +131,14 @@ export const Navbar = () => {
             </IconButton>
           </Toolbar>
         </Container>
+        <motion.div
+          aria-hidden="true"
+          style={{
+            position: 'absolute', left: 0, right: 0, bottom: -1, height: 2,
+            transformOrigin: '0 50%', scaleX: scrollYProgress,
+            background: `linear-gradient(90deg, ${COLORS.blue}, ${COLORS.accent}, ${COLORS.purple})`,
+          }}
+        />
       </AppBar>
 
       {/* Mobile drawer */}

@@ -3,6 +3,7 @@ import { Box, Container, Typography, Grid, Stack } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Tilt } from '../ui/Tilt';
 
 const LEADERSHIP = [
   {
@@ -63,7 +64,7 @@ export const Community = () => (
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               style={{ height: '100%' }}
-            >
+            ><Tilt>
               <Box sx={{
                 background: COLORS.surface2,
                 border: `1px solid ${COLORS.border}`,
@@ -134,7 +135,7 @@ export const Community = () => (
                   {item.date}
                 </Typography>
               </Box>
-            </motion.div>
+            </Tilt></motion.div>
           </Grid>
         ))}
       </Grid>

@@ -4,6 +4,8 @@ import { alpha } from '@mui/material/styles';
 import { GitHub, OpenInNew, AccountBalance } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import { COLORS } from '../../styles/theme';
+import { Tilt } from '../ui/Tilt';
+import { Stage } from '../three/Stage';
 import cattleLogo from '../../assets/project-cattle-biometric.png';
 import sentiaLogo from '../../assets/project-sentia-ai.png';
 import beatyxLogo from '../../assets/project-beatyx.png';
@@ -14,6 +16,7 @@ const PROJECTS = [
     subtitle: 'Computer Vision & Identity Pipeline',
     sponsor: 'Government of Odisha, India Sponsored',
     buildTime: '10 Months',
+    scene: 'cattle',
     logo: cattleLogo,
     logoAlt: 'AI-Based Cattle Biometric System logo',
     replaceTitleWithLogo: false,
@@ -31,6 +34,7 @@ const PROJECTS = [
     title: 'Sentia.ai',
     subtitle: 'AI CRM for E-Commerce',
     buildTime: '8 Months',
+    scene: 'tiers',
     logo: sentiaLogo,
     logoAlt: 'Sentia.ai — CRM, Reimagined with AI',
     logoWidth: 148,
@@ -50,6 +54,7 @@ const PROJECTS = [
     title: 'Beatyx',
     subtitle: 'Music & Concert Platform',
     buildTime: '1 Yr 7 Mos',
+    scene: 'equalizer',
     logo: beatyxLogo,
     logoAlt: 'Beatyx — Beat the Bits',
     logoWidth: 142,
@@ -124,7 +129,7 @@ export const Projects = () => (
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               style={{ height: '100%' }}
-            >
+            ><Tilt>
               <Box
                 sx={{
                   height: '100%',
@@ -174,6 +179,8 @@ export const Projects = () => (
                 </Typography>
 
                 <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <Stage scene={p.scene} style={{ height: 210, margin: '-8px -8px 16px' }} />
+
                   {/* Header Row: Logo/Title (top-right clear for watermark) */}
                   <Box sx={{ mb: 2, minHeight: 56, pr: 6, display: 'flex', alignItems: 'center' }}>
                     {p.replaceTitleWithLogo ? (
@@ -370,7 +377,7 @@ export const Projects = () => (
                   </Stack>
                 </Box>
               </Box>
-            </motion.div>
+            </Tilt></motion.div>
           </Grid>
         ))}
       </Grid>
@@ -388,7 +395,7 @@ export const Projects = () => (
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               style={{ height: '100%' }}
-            >
+            ><Tilt>
               <Box
                 sx={{
                   height: '100%',
@@ -433,7 +440,7 @@ export const Projects = () => (
                   {item.desc}
                 </Typography>
               </Box>
-            </motion.div>
+            </Tilt></motion.div>
           </Grid>
         ))}
       </Grid>

@@ -17,7 +17,9 @@ export const FloatingContact = () => {
       spacing={2}
       alignItems="center"
       sx={{
-        display: { xs: 'none', md: 'flex' },
+        // Only where the page margin is wide enough to hold the buttons clear of the content.
+        display: 'none',
+        '@media (min-width: 1340px)': { display: 'flex' },
         position: 'fixed',
         bottom: 24,
         left: 24,
