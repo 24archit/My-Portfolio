@@ -8,7 +8,6 @@ import { Education } from '../components/sections/Education';
 import { Achievements } from '../components/sections/Achievements';
 import { Journey } from '../components/sections/Journey';
 import { Projects } from '../components/sections/Projects';
-import { OpenSource } from '../components/sections/OpenSource';
 import { Community } from '../components/sections/Community';
 import { Skills } from '../components/sections/Skills';
 import { Stage } from '../components/three/Stage';
@@ -140,7 +139,6 @@ export const Home = () => (
     <Education />
     <Achievements />
     <Projects />
-    <OpenSource />
     <Community />
     <Skills />
     <ContactCTA />

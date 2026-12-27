@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { label: 'Education',  id: 'education' },
   { label: 'Honors',     id: 'achievements' },
   { label: 'Projects',   id: 'projects' },
-  { label: 'Open Source', id: 'open-source' },
   { label: 'Skills',     id: 'skills' },
 ];
 
